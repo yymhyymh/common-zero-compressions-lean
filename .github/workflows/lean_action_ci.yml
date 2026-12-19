@@ -1,0 +1,25 @@
+name: Lean 4 Build & Audit
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          build: "true"
+          use-github-cache: "true"
+          use-mathlib-cache: "true"
+          build-args: "ProofBase ApprovedFacts Nodes Audit"

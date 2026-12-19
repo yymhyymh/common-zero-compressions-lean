@@ -1,0 +1,30 @@
+{
+  "upload_type": "software",
+  "title": "Common Zero Compressions of Trace-Zero Symmetries in II1 Factors (Lean 4 Formalization)",
+  "description": "Lean 4.19.0 formalization accompanying the paper \"Common Zero Compressions of Trace-Zero Symmetries in II1 Factors\". The repository machine-checks the universal five-block theorem with prescribed traces (4 <= C_3(M) <= C_3^eq(M) <= 5), the closure of universally attainable five-block trace vectors, the order-five cyclic averaging and commutator/nilpotent corollaries, the independent six-block precursor, and the main Section 2 statements on corner inertia, quarter-trace existence and sharpness, one or two symmetries, and variable-trace existence with sharp obstruction witnesses. The proofs rely on an audited set of II1-factor and finite-dimensional topological inputs.",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Fan, Haobo",
+      "affiliation": "East China Normal University",
+      "orcid": "0009-0008-9801-8124"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Wang, Hang",
+      "affiliation": "East China Normal University",
+      "type": "Supervisor"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "operator algebras",
+    "type II1 factor",
+    "von Neumann algebras",
+    "simultaneous scalar compression",
+    "trace-zero symmetry",
+    "Dixmier averaging"
+  ]
+}
