@@ -1,14 +1,14 @@
 # Common Zero Compressions of Trace-Zero Symmetries in II₁ Factors
 
 [![Lean 4.19.0](https://img.shields.io/badge/Lean-4.19.0-blue.svg)](https://lean-lang.org/)
-[![Release v2.0.0](https://img.shields.io/badge/Release-v2.0.0-brightgreen.svg)](CHANGELOG.md)
+[![Release v2.1.0](https://img.shields.io/badge/Release-v2.1.0-brightgreen.svg)](CHANGELOG.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25412104.svg)](https://doi.org/10.5281/zenodo.25412104)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
-<!-- Uncomment / update after Zenodo v2 release and arXiv posting:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+<!-- Uncomment after arXiv posting:
 [![arXiv](https://img.shields.io/badge/arXiv-2612.XXXXX-b31b1b.svg)](https://arxiv.org/abs/2612.XXXXX)
 -->
 
-This repository contains the **Lean 4** formalization (v2.0.0, strictly extending v1.0.0) of the universal five-block upper bound for complex type $\mathrm{II}_1$ factors together with a proof of its sharpness in the three-reflection factor and all free group factors of finite or countably infinite rank at least two, accompanying:
+This repository formalizes sharp **uniform** bounds on the number of blocks needed for simultaneous zero compressions of trace-zero symmetries in complex type $\mathrm{II}_1$ factors. Version **v2.1.0** adds the obstruction for four or more symmetries to the results of v1.0.0 and v2.0.0. The formalization accompanies the following manuscript.
 
 > **Common Zero Compressions of Trace-Zero Symmetries in $\mathrm{II}_1$ Factors**  
 > Haobo Fan (East China Normal University)  
@@ -20,25 +20,39 @@ Built with **Lean 4.19.0** and **mathlib4** pinned at commit [`c44e0c8e`](https:
 
 ## Overview
 
-Let $M$ be a type $\mathrm{II}_1$ factor with faithful normal tracial state $\tau$, and let $A_1, A_2, A_3 \in M$ be trace-zero symmetries ($A_i = A_i^*$, $A_i^2 = 1$, $\tau(A_i) = 0$), equivalently half-trace projections $P_i = (1 + A_i)/2$ via $e A_i e = 0 \iff e P_i e = \frac{1}{2} e$.
+Let $M$ be a complex type $\mathrm{II}_1$ factor with faithful normal tracial state $\tau$. The inputs are $m\ge 1$ trace-zero symmetries $A_i=A_i^*$ with $A_i^2=1$ and $\tau(A_i)=0$. Equivalently, one can use the half-trace projections $P_i=(1+A_i)/2$, since $e A_i e=0$ if and only if $e P_i e=e/2$ for any projection $e$.
 
-Write $C_3(M)$ for the smallest $n$ such that every triple $(A_1, A_2, A_3)$ admits an *ordinary* $n$-block simultaneous zero-compression partition of unity ($e_j = e_j^* = e_j^2$, pairwise orthogonal, $\sum_{j=1}^n e_j = 1$, $e_j A_i e_j = 0$, with arbitrary traces and zero blocks allowed), and $C_3^{\mathrm{eq}}(M)$ for the corresponding equal-trace constant ($\tau(e_j) = 1/n$).
+For a fixed $M$, let $C_m(M)$ be the smallest positive integer $n$ such that every such tuple admits pairwise orthogonal projections $e_1,\ldots,e_n$ with $\sum_j e_j=1$ and $e_j A_i e_j=0$ for all $i,j$. Zero blocks are allowed. Define $C_m^{\mathrm{eq}}(M)$ by also requiring $\tau(e_j)=1/n$ for every $j$. Either constant is $\infty$ if no such $n$ exists.
 
-This release machine-checks both sides of the five-block optimality theory:
+**Uniform bounds over all factors.** For both versions of the problem, the least number of blocks that works in every factor is 2 for $m=1,2$ and 5 for $m=3$. For each $m\ge4$, there is no finite bound even within a single fixed factor. For $m=3$, determining the optimum for a general fixed factor remains open.
+
+| Symmetries $m$ | Bounds for a fixed factor $M$ | Scope | Lean proof references |
+| :--- | :--- | :--- | :--- |
+| $m = 1$ | $C_1(M) = C_1^{\mathrm{eq}}(M) = 2$ | Every type $\mathrm{II}_1$ factor | `Quarter.corollary_two` with the input repeated |
+| $m = 2$ | $C_2(M) = C_2^{\mathrm{eq}}(M) = 2$ | Every type $\mathrm{II}_1$ factor | `Quarter.corollary_two` |
+| $m = 3$ | $4 \le C_3(M) \le C_3^{\mathrm{eq}}(M) \le 5$ | Both constants equal 5 on $P$ and $L(\mathbb{F}_n)$ as specified below | `Nodes/L45.lean`, `LowerFive/Main.lean` |
+| $m \ge 4$ | $C_m(M) = C_m^{\mathrm{eq}}(M) = \infty$ | Every type $\mathrm{II}_1$ factor | `LowerFive/FourOrMore.lean` |
+
+The Lean declarations below establish these bounds through explicit witnesses and lower bounds on arbitrary partitions.
 
 1. **Universal upper bounds and Section 2 sharpness (v1.0.0, arbitrary $\mathrm{II}_1$ factor $M$, no separability assumed):**
-   - **Quarter-trace and prescribed-trace bounds (Section 2).** Every triple of trace-zero symmetries admits two orthogonal common null projections of trace $1/4$ (sharp via a commuting triple), together with corner inertia, one/two-symmetry bounds, and the variable-trace generalization $g(\alpha)$ for $\tau(C) = \alpha \in [-1,1]$.
+   - **Quarter-trace and prescribed-trace bounds (Section 2).** Every triple of trace-zero symmetries admits two orthogonal common null projections of trace $1/4$ (sharp via a commuting triple), together with corner inertia, one/two-symmetry bounds ($C_1(M) = C_2(M) = 2$), and the variable-trace generalization $g(\alpha)$ for $\tau(C) = \alpha \in [-1,1]$.
    - **Universal five-block upper bound and algebraic corollaries (Section 5 & Appendices A–D).** Every triple of trace-zero symmetries admits a common zero-compression partition with any prescribed traces $t_1,\dots,t_5 \in (0,1/4)$ summing to $1$, yielding
      $$4 \le C_3(M) \le C_3^{\mathrm{eq}}(M) \le 5$$
      for every type $\mathrm{II}_1$ factor $M$, along with closure of universally attainable trace vectors, simultaneous order-five cyclic averaging, commutator and nilpotent real-part formulas, and an independent six-block precursor.
 
-2. **Sharp five-block lower bounds — optimality achieved (v2.0.0):**
+2. **Sharp five-block lower bounds — optimality achieved at $m = 3$ (v2.0.0):**
    - For the reflection factor $P = L(\mathbb{Z}_2 * \mathbb{Z}_2 * \mathbb{Z}_2)$ and each free group factor $L(\mathbb{F}_n)$ of rank $n = 2, 3, \ldots$ or $n = \infty$ (countably infinite rank, $\mathbb{F}_\infty = \mathrm{FreeGroup}\;\mathbb{N}$), we construct a triple of trace-zero symmetries admitting no simultaneous zero-compression partition into four or fewer blocks, even with arbitrary traces and zero blocks allowed. The universal upper bound (`Nodes/L45.lean`) supplies five equal-trace blocks for the same triple, yielding
      $$\boxed{C_3(P) = C_3^{\mathrm{eq}}(P) = 5}, \qquad \boxed{C_3\bigl(L(\mathbb{F}_n)\bigr) = C_3^{\mathrm{eq}}\bigl(L(\mathbb{F}_n)\bigr) = 5 \quad (2 \le n \le \infty).}$$
    - In $P$, the witness is a perturbation of the canonical free reflections $X_0$: for every $0 < e \le 10^{-12}$, its first component is unchanged ($X_e(0) = X_0(0)$), its second changes by less than $4\pi e$ in operator norm ($\lVert X_e(1) - X_0(1)\rVert < 4\pi e$), and its third changes by $2\sqrt{e}$ in $L^2$-norm with normalized rank $2e$ ($\lVert X_e(2) - X_0(2)\rVert_2 = 2\sqrt{e}$, $\mathrm{rk}(X_e(2) - X_0(2)) = 2e$; note that these identities force $\lVert X_e(2) - X_0(2)\rVert \ge \sqrt{2}$, so the third perturbation is small in $L^2$/rank rather than in operator norm, and the theorem does not decide the minimal block number of the unperturbed canonical triple $X_0$ itself). In $L(\mathbb{F}_n)$, the construction starts from a free reflection triple built inside the factor using two distinct free generators.
    - In particular, the universal upper bound $5$ is **exact** across the class of complex type $\mathrm{II}_1$ factors — even without equal-trace constraints.
 
-All 347 Lean source files compile with **zero warnings** and contain **no `sorry`, `admit`, `native_decide`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or user-written `unsafe` declarations**. All headline theorems are verified relative to an explicit audited boundary of **16 registered external axioms** (13 from v1.0.0 + 3 textbook existence axioms in v2.0.0).
+3. **Unbounded block counts and exact triple minima (v2.1.0, Theorem 3.1 through Proposition 3.4).**
+   - Fix $m\ge4$, $k\ge2$ and a factor $M$. Then a unital copy of $M_{2k}(\mathbb C)$ in $M$ supplies an $m$-tuple $\mathbf A$ admitting $k$ equal blocks. Every common null projection in the full factor has trace at most $1/k$. Hence both the ordinary and equal-trace minimum for this tuple are $k$. Writing $\gamma_m(M)$ for the infimum over tuples of the supremal common null trace, we obtain
+     $$\boxed{C_m(M) = C_m^{\mathrm{eq}}(M) = \infty, \qquad \gamma_m(M) = 0 \qquad (\forall m \ge 4)}$$
+   - For **these witnesses**, if $e$ is a projection and $\max_i\lVert eA_i e\rVert\le\varepsilon<1/(2k)$, then $\tau(e)\le 1/k$ (Remark 3.3). For triples, each minimum $k\in\{2,3,4\}$ occurs in every factor and is attained by an equal-trace partition (Proposition 3.4). The new results use only `P01`, `P02`, `P03` among the registered external axioms.
+
+The project contains **348 Lean files** and uses an explicit register of **16 external axioms** (13 from v1.0.0 and 3 existence axioms added in v2.0.0). Version 2.1.0 adds no new external axioms. See [Building and Verifying](#building-and-verifying) for the source, build, and axiom checks.
 
 ---
 
@@ -46,7 +60,7 @@ All 347 Lean source files compile with **zero warnings** and contain **no `sorry
 
 ### Part A — Sharp Five-Block Optimality (v2.0.0)
 
-All 11 public declarations in `Compression.LowerFive.Main` (`LowerFive/Main.lean`), both Chapter 6 microstates bounds, all 3 `IsICC` soundness exclusions, all 5 standalone Haar asymptotic freeness theorems, and the 3 plain-algebraic `AuditReadback` theorems are verified in [`Audit.lean`](Audit.lean). Counts exclude Lean's three standard logical axioms (`propext`, `Classical.choice`, `Quot.sound`).
+The v2.0.0 checks in [`Audit.lean`](Audit.lean) cover 11 public theorems in `Compression.LowerFive.Main`, 2 Chapter 6 microstates bounds, 3 `IsICC` exclusions, 5 Haar asymptotic freeness theorems, and 3 associated `AuditReadback` theorems. Counts of external axioms exclude Lean’s standard logical axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 | Result | Lean Declaration | Module | Axioms Used |
 | :--- | :--- | :--- | :--- |
@@ -78,6 +92,21 @@ All 16 v1.0.0 headline declarations in `Compression.Work` remain checked by `#no
 | Corollary 5.4 (Closure of attainable trace vectors) | `L46.closure_commonTraces` | [`Nodes/L46.lean`](Nodes/L46.lean) | Same 12 |
 | Corollary 5.5 (Single order-five unitary commutator & nilpotent real part) | `L47.of_five_blocks`, `L47.result` | [`Nodes/L47.lean`](Nodes/L47.lean) | `0` (conditional) / Same 12 |
 | Independent six-block bound ($4 \le C_3(M) \le C_3^{\mathrm{eq}}(M) \le 6$) | `U50.bounds_four_to_six_witnesses` | [`Nodes/U50.lean`](Nodes/U50.lean) | Same 12 |
+
+### Part C — Theorem 3.1 through Proposition 3.4 (v2.1.0)
+
+The 9 public theorems in `Compression.LowerFive.FourOrMore` ([`LowerFive/FourOrMore.lean`](LowerFive/FourOrMore.lean)) and the 3 corresponding readback theorems in [`Audit.lean`](Audit.lean) use only `P01`, `P02`, `P03` among the project’s registered external axioms.
+
+| Paper Reference | Lean Declaration | Module | Axioms Used |
+| :--- | :--- | :--- | :--- |
+| Unital trace-preserving $M_n(\mathbb{C}) \hookrightarrow M$ | `LowerFive.FourOrMore.matrixEmbedding` | [`LowerFive/FourOrMore.lean`](LowerFive/FourOrMore.lean) | `P01, P02` (2) |
+| Theorem 3.1 ($m = 4$ exact $c(\mathbf{A}) = 1/k$, $b = b^{\mathrm{eq}} = k$ for all $k \ge 2$) | `LowerFive.FourOrMore.theorem3_1_four_symmetries` | [`LowerFive/FourOrMore.lean`](LowerFive/FourOrMore.lean) | `P01, P02, P03` (3) |
+| Corollary 3.2 (all $m \ge 4$ exact $c(\mathbf{A}) = 1/k$, $b = b^{\mathrm{eq}} = k$) | `LowerFive.FourOrMore.corollary3_2_m_ge_four` | [`LowerFive/FourOrMore.lean`](LowerFive/FourOrMore.lean) | `P01, P02, P03` (3) |
+| $C_m(M) = C_m^{\mathrm{eq}}(M) = \infty$ (symmetries & half-trace projections) | `LowerFive.FourOrMore.no_universal_bound_m_ge_four`, `no_universal_half_bound_m_ge_four` | [`LowerFive/FourOrMore.lean`](LowerFive/FourOrMore.lean) | `P01, P02, P03` (3) |
+| Infimum over tuples of the supremal common null trace, $\gamma_m(M)=0$ for $m\ge4$ | `LowerFive.FourOrMore.gamma_m_zero` | [`LowerFive/FourOrMore.lean`](LowerFive/FourOrMore.lean) | `P01, P02, P03` (3) |
+| Remark 3.3 (operator-norm approximate stability & partition lower bound) | `LowerFive.FourOrMore.remark3_3_approx_stability`, `remark3_3_partition_bound` | [`LowerFive/FourOrMore.lean`](LowerFive/FourOrMore.lean) | `P01, P02, P03` (3) |
+| Proposition 3.4 (exact triple minimal block numbers $k \in \{2, 3, 4\}$) | `LowerFive.FourOrMore.proposition3_4_triple_exact_2_3_4` | [`LowerFive/FourOrMore.lean`](LowerFive/FourOrMore.lean) | `P01, P02` (2) |
+| Unrolled plain-algebraic Section 3 readback (ring/`star`/`F.tau` terms) | `AuditReadback.m_ge_four_unbounded_sym`, `m_ge_four_unbounded_half`, `triple_exact_2_3_4` | [`Audit.lean`](Audit.lean) | `P01–P03` (3) / `P01, P02` (2) |
 
 ---
 
@@ -114,13 +143,14 @@ Note on the free-group case: because $\mathbb{F}_n$ is torsion-free, $\mathbb{Z}
 
 ## Repository Structure
 
-The repository contains **347 Lean files** (**106,038 lines**; **101,543 non-vendored lines** across 340 files plus 7 vendored Mathlib files totaling 4,495 lines) and **14,384 compiled kernel theorem records** (**14,320 distinct theorem names**, including compiler-generated declarations; **5,538 v2 records / 5,494 distinct v2 names**):
+The repository contains **348 Lean files** (**107,106 lines**; **102,611 non-vendored lines** across 341 files plus 7 vendored Mathlib files totaling 4,495 lines) and **14,516 compiled kernel theorem records** (**14,452 distinct theorem names**, including compiler-generated declarations; **5,663 v2/v2.1 records / 5,619 distinct names**):
 
 - [`base/lean/`](base/lean/) (`ProofBase`, 7 files, 1,211 lines): v1 elementary algebraic and topological lemmas.
 - [`Facts/`](Facts/) (8 files) & [`Approved.lean`](Approved.lean) (`ApprovedFacts`, 915 lines): v1 `II1 M` interface (13 axioms, 58 theorems) and `#node_audit`.
 - [`Nodes/`](Nodes/) (`Nodes`, 99 files, 59,674 lines): v1 proofs — `Quarter.lean` (Section 2), `U01`–`U50` (shared analysis & 6-block bound), `L01`–`L47` (universal 5-block bound & corollaries), `Example.lean`.
 - [`FactsV2/`](FactsV2/) (3 files) & [`ApprovedV2.lean`](ApprovedV2.lean) (`ApprovedFactsV2`, 732 lines): v2 textbook existence axioms (`V01–V03`), `IsICC` soundness exclusions, and `#v2_audit`.
-- [`LowerFive/`](LowerFive/) (`LowerFive`, 227 files, 43,265 lines):
+- [`LowerFive/`](LowerFive/) (`LowerFive`, 228 files, 44,254 lines):
+  - `FourOrMore.lean` (v2.1.0, 989 lines) covers Theorem 3.1, Corollary 3.2, Remark 3.3 and Proposition 3.4. Its registered external dependencies are confined to `P01–P03`.
   - `Spec.lean`, `Main.lean`, `PreMain.lean`, `Bridge345*.lean`: shared interfaces and final assembly with no remaining research hypotheses.
   - `Ch02_03_04_Witness.lean` & `S2_*.lean`: witness construction $X_e$ and quantitative proximity.
   - `Ch05_06_17_DerivLower.lean` & `S5_*.lean`: differential lower bounds and certified tables.
@@ -130,9 +160,9 @@ The repository contains **347 Lean files** (**106,038 lines**; **101,543 non-ven
   - `Ch16_FreeGroupEmbed.lean`, `ReflectionGroup.lean`, `GNS.lean`, `CoarseAction.lean`, `DoubleCoset.lean`, `TensorMatrix.lean`, `Semicircle.lean`: operator-algebraic foundations and $L(\mathbb{F}_n)$ transfer.
   - `S7_HaarFreeness.lean` & `S7_*.lean`: standalone Haar asymptotic freeness (zero external axioms).
   - [`LowerFive/Mathlib/`](LowerFive/Mathlib/) (7 files, 4,495 lines + [`LICENSE`](LowerFive/Mathlib/LICENSE) + [`PROVENANCE.md`](LowerFive/Mathlib/PROVENANCE.md)): adapted from the pinned Mathlib `c44e0c8e` sources (4 `GroupTheory` + 3 `Analysis` modules) with only 4 import redirects and 10 comment wordings, zero mathematical changes.
-- [`Audit.lean`](Audit.lean) (`Audit`): unified top-level verification file importing all 346 library modules and running 16 v1 `#node_audit` checks, 21 v2 headline `#v2_audit` checks, 3 additional `AuditReadback` `#v2_audit` checks, and 11 pinned signature guards.
-- [`scripts/verify.py`](scripts/verify.py) & [`docs/axioms.json`](docs/axioms.json): zero-dependency Python 3.11+ end-to-end integrity, source-scan, build, and axiom cross-checker.
-- [`SHA256SUMS.txt`](SHA256SUMS.txt): SHA-256 manifest of all tracked repository files (`sha256sum -c SHA256SUMS.txt`).
+- [`Audit.lean`](Audit.lean) (`Audit`, 320 lines) imports all 347 library modules, runs 16 v1 `#node_audit` checks, 21 v2 `#v2_audit` checks and 9 v2.1 `#node_audit` checks, and includes 6 `AuditReadback` theorems and 11 pinned signature guards.
+- [`scripts/verify.py`](scripts/verify.py) & [`docs/axioms.json`](docs/axioms.json): zero-dependency Python 3.11+ end-to-end integrity, source-scan, build, and 36-target axiom cross-checker.
+- [`SHA256SUMS.txt`](SHA256SUMS.txt) lists hashes of all tracked files except the manifest itself (`sha256sum -c SHA256SUMS.txt`).
 
 ---
 
@@ -142,32 +172,33 @@ The repository contains **347 Lean files** (**106,038 lines**; **101,543 non-ven
 Install [elan](https://leanprover-community.github.io/get_started.html), which automatically selects `leanprover/lean4:v4.19.0` from [`lean-toolchain`](lean-toolchain).
 
 ### Quick Build & Full Audit
-From the unpacked release archive root (or after cloning tag `v2.0.0`):
+From an unpacked release archive, start with `lake exe cache get`. To work from a fresh checkout, run the full sequence below.
 ```bash
-git clone --branch v2.0.0 https://github.com/yymhyymh/common-zero-compressions-lean.git
+git clone --branch v2.1.0 https://github.com/yymhyymh/common-zero-compressions-lean.git
 cd common-zero-compressions-lean
 
 # Download precompiled mathlib4 cache for commit c44e0c8e (strongly recommended)
 lake exe cache get
 
-# Build all 347 modules and run all 16 v1 #node_audit checks, 21 v2 headline #v2_audit checks,
-# 3 AuditReadback #v2_audit checks, and 11 pinned Main signature guards
+# Build all 348 modules and run all v1/v2/v2.1 #node_audit & #v2_audit checks,
+# 6 AuditReadback checks, and 11 pinned Main signature guards
 lake build
 ```
 
 You can also build individual targets or run the full automated verifier:
 ```bash
-lake build Nodes.Quarter          # v1 Section 2 (quarter-trace & variable-trace)
+lake build Nodes.Quarter          # v1 Section 2 (m = 1, 2 & quarter/variable-trace)
 lake build Nodes.L46              # v1 Section 5 (five-block prescribed traces & closure)
 lake build LowerFive.Main         # v2 sharp five-block optimality (C₃ = C₃^eq = 5)
-lake build Audit                  # Complete v1 + v2 audit & plain-algebraic readback
+lake build LowerFive.FourOrMore   # v2.1 Section 3 (m ≥ 4 unboundedness & Prop. 3.4)
+lake build Audit                  # Complete v1 + v2 + v2.1 audit & plain-algebraic readback
 
-# Full automated verification (checksums + 347-file token/axiom scan + build + cross-check)
+# Full automated verification (checksums + 348-file token/axiom scan + build + 36-target cross-check)
 python3 scripts/verify.py
 sha256sum -c SHA256SUMS.txt
 ```
 
-**Verification scope:** `#node_audit` and `#v2_audit` guarantee that no unregistered safe axioms exist in scanned imported project modules and that every transitive non-logical axiom of each audited theorem belongs to the module-qualified registry below; `scripts/verify.py` adds a literal source scan, zero-warning build gate, and `#v2_audit` / `#print axioms` cross-check. Matching the 16 axiom signatures against the mathematical literature requires human inspection of [`Facts/`](Facts/), [`FactsV2/`](FactsV2/), and [`LowerFive/Spec.lean`](LowerFive/Spec.lean).
+**Verification scope.** `#node_audit` and `#v2_audit` check the scanned imported project modules for unregistered safe axioms and check the transitive non-logical axioms of audited theorems against the appropriate registries. The default run of `scripts/verify.py` adds a source scan, a build that rejects warnings, and comparisons of `#v2_audit` with `#print axioms` on 36 selected declarations. Checking that the 16 registered axiom statements match the mathematical literature requires human review of [`Facts/`](Facts/), [`FactsV2/`](FactsV2/), and [`LowerFive/Spec.lean`](LowerFive/Spec.lean).
 
 ---
 
@@ -214,4 +245,5 @@ During the preparation of this work, GPT-6.3-Astra (OpenAI, including via Codex)
 ## Citation & License
 
 Copyright 2026–2027 Haobo Fan. This project is released under the **Apache License 2.0** ([`LICENSE`](LICENSE)).  
-Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff) (ORCID: [`0009-0008-9801-8124`](https://orcid.org/0009-0008-9801-8124)).
+Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff) (ORCID: [`0009-0008-9801-8124`](https://orcid.org/0009-0008-9801-8124)).<br>
+Zenodo archive: Concept DOI [`10.5281/zenodo.25412104`](https://doi.org/10.5281/zenodo.25412104) · Version 2.0.0 DOI [`10.5281/zenodo.25870809`](https://doi.org/10.5281/zenodo.25870809) · Version 1.0.0 DOI [`10.5281/zenodo.25412105`](https://doi.org/10.5281/zenodo.25412105).

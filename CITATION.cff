@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-title: "Common Zero Compressions of Trace-Zero Symmetries in II1 Factors (Lean 4 Formalization)"
+title: "Common Zero Compressions of Trace-Zero Symmetries in II1 Factors (Lean 4 Formalization — Sharp Universal Block Bounds)"
 message: "If you use or refer to this Lean 4 formalization, please cite it using the metadata in this file."
 type: software
-version: 2.0.0
-date-released: "2027-01-01"
+version: 2.1.0
+date-released: "2027-01-02"
 license: Apache-2.0
 repository-code: "https://github.com/yymhyymh/common-zero-compressions-lean"
 authors:
@@ -24,19 +24,20 @@ keywords:
   - asymptotic freeness
   - Dixmier averaging
 abstract: >-
-  Lean 4.19.0 formalization (v2.0.0) of the universal five-block upper bound
-  for complex type II1 factors and its sharpness in the three-reflection factor
-  and all free group factors of finite or countably infinite rank at least two.
-  Alongside the full v1.0.0 universal upper bounds (prescribed-trace five-block
-  theorem 4 <= C_3(M) <= C_3^eq(M) <= 5, closure of attainable trace vectors,
-  order-five cyclic averaging, commutator/nilpotent corollaries, independent
-  six-block precursor, and Section 2 quarter-trace and variable-trace
-  sharpness), v2.0.0 machine-checks C_3(P) = C_3^eq(P) = 5 for
-  P = L(Z_2 * Z_2 * Z_2) and C_3(L(F_n)) = C_3^eq(L(F_n)) = 5 for all free
-  group factors L(F_n) (2 <= n <= infinity). In each of these factors, there
-  exists a triple of trace-zero symmetries for which every simultaneous
-  zero-compression partition has at least five blocks, even when the traces are
-  arbitrary and zero blocks are permitted; the same triple admits a partition
-  into five blocks of trace 1/5 each. Verified in Lean 4.19.0 with zero
-  sorry/admit/unsafe dependencies relative to 16 audited textbook external
-  inputs (13 v1 + 3 v2 existence axioms).
+  This Lean 4.19.0 project establishes the optimal uniform block bounds for
+  simultaneous zero compressions of trace-zero symmetries over all complex type II1
+  factors. The sharp bounds are 2 for one or two symmetries and 5 for three, both for
+  arbitrary block traces and for equal block traces. The bound of 5 is attained in the
+  three-reflection factor and in free group factors of ranks 2, 3, ... and countably
+  infinite rank. The exact optimum for a general fixed factor in the three-input case
+  remains open.
+
+  Version 2.1.0 adds the four-input obstruction and its extension to every m >= 4. In
+  each factor and for every integer k >= 2, there is an m-tuple requiring at least k
+  blocks even with arbitrary block traces and admitting exactly k equal blocks. Thus
+  no finite bound exists for a fixed m >= 4, even within one factor. The release also
+  treats small operator-norm errors for these examples and constructs triples with
+  minimum block counts 2, 3 and 4.
+
+  The project uses 16 registered external axioms. The new results use only the
+  existing projection axioms P01-P03.

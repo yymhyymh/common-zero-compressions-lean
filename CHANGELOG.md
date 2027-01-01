@@ -2,6 +2,21 @@
 
 All notable changes to this formalization are documented in this file.
 
+## [2.1.0] - 2027-01-02
+
+### Added
+- **Block counts for four or more symmetries.** The new module `LowerFive/FourOrMore.lean` covers Theorem 3.1 through Proposition 3.4 (989 lines and 66 source theorem declarations). Together with the earlier results, it establishes the optimal uniform block bounds over all complex type $\mathrm{II}_1$ factors. The bounds are 2 for one or two inputs, 5 for three inputs, and unbounded for four or more. The exact value for triples in a general fixed factor remains open. The new results use only `P01`, `P02` and `P03` among the registered external axioms.
+  - `matrixEmbedding` constructs a unital trace-preserving embedding of $M_n(\mathbb C)$ for $n\ge1$ using `P01` and `P02`.
+  - `theorem3_1_four_symmetries` and `corollary3_2_m_ge_four` give, for every $m\ge4$ and $k\ge2$, an $m$-tuple admitting $k$ equal blocks and no partition into fewer blocks, with maximum common null trace $1/k$.
+  - `no_universal_bound_m_ge_four`, `no_universal_half_bound_m_ge_four` and `gamma_m_zero` express the lack of a finite uniform bound and the vanishing infimum of the supremal common null trace.
+  - `remark3_3_approx_stability` and `remark3_3_partition_bound` give the lower bound for the constructed tuples even with small operator-norm errors. For any projection $e$, the condition $\max_i\lVert eA_i e\rVert \le \varepsilon < 1/(2k)$ implies $\tau(e) \le 1/k$.
+  - `proposition3_4_triple_exact_2_3_4` realizes each of the minimum block counts 2, 3 and 4 for triples in every factor.
+- **Audit & verification updates (`Audit.lean`, `scripts/verify.py`)**: added 9 `#node_audit` checks for `LowerFive.FourOrMore` plus 3 unrolled plain-algebraic Section 3 readback theorems (`m_ge_four_unbounded_sym`, `m_ge_four_unbounded_half`, `triple_exact_2_3_4`) and automated `≤ {P01, P02, P03}` axiom-boundary pinning.
+- **Documentation.** Added the Zenodo concept DOI badge (`10.5281/zenodo.25412104`) and a summary table distinguishing uniform bounds from values for individual factors.
+
+### Unchanged from v2.0.0
+- The 115 v1 library files and the 231 library files added in v2.0.0 are unchanged. The separate top-level `Audit.lean` has been updated for v2.1.0.
+
 ## [2.0.0] - 2027-01-01
 
 ### Added

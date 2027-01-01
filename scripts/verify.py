@@ -1,4 +1,4 @@
-"""Portable end-to-end verification script for common-zero-compressions-lean (v2.0.0).
+"""Portable end-to-end verification script for common-zero-compressions-lean (v2.1.0).
 
 Checks:
   1. SHA-256 verification of all tracked files against SHA256SUMS.txt (optional skip);
@@ -6,9 +6,9 @@ Checks:
      native_decide/ofReduceBool/trustCompiler/unregistered axioms; exact 13 v1 + 3 v2 axioms);
   3. Full Lake build of all 6 libraries (`ProofBase`, `ApprovedFacts`, `Nodes`,
      `ApprovedFactsV2`, `LowerFive`, `Audit`) with zero warnings (optional `--skip-build`);
-  4. Independent Lean kernel cross-check verifying `#v2_audit` == `#print axioms`,
-     exact V03-free separation on all 6 given-factor theorems, exact Ch06 dependency set,
-     zero-axiom ICC exclusions and Haar theorems, and plain-algebraic `AuditReadback`.
+  4. Independent Lean kernel cross-check verifying `#v2_audit` == `#print axioms` on
+     all 36 targets (11 Main, 2 Ch06, 3 ICC, 5 Haar, 9 Section 3 `FourOrMore` pinned
+     to `P01..P03`, and 6 plain-algebraic `AuditReadback` theorems).
 
 Uses Python 3.11+ standard library only.
 """
@@ -62,12 +62,27 @@ HAAR = tuple(NS + "S7." + name for name in (
     "haarReflections_finite_words_high_probability",
     "haarUnitaries_finite_words_high_probability",
 ))
+FOUR_OR_MORE = tuple(NS + "FourOrMore." + name for name in (
+    "matrixEmbedding",
+    "theorem3_1_four_symmetries",
+    "corollary3_2_m_ge_four",
+    "no_universal_bound_m_ge_four",
+    "no_universal_half_bound_m_ge_four",
+    "gamma_m_zero",
+    "remark3_3_approx_stability",
+    "remark3_3_partition_bound",
+    "proposition3_4_triple_exact_2_3_4",
+))
+FOUR_OR_MORE_MAX_REFS = {"P01", "P02", "P03"}
 READBACK = (
     "AuditReadback.expanded_upper",
     "AuditReadback.arbitrary_z2Triple_realization",
     "AuditReadback.sharp_unrolled",
+    "AuditReadback.m_ge_four_unbounded_sym",
+    "AuditReadback.m_ge_four_unbounded_half",
+    "AuditReadback.triple_exact_2_3_4",
 )
-V2_TARGETS = GIVEN + REALIZED + CH06 + BOUNDARIES + HAAR + READBACK
+V2_TARGETS = GIVEN + REALIZED + CH06 + BOUNDARIES + HAAR + FOUR_OR_MORE + READBACK
 
 # Scan v2 sources conservatively (including comments/strings).
 V2_TOKEN = re.compile(
@@ -262,12 +277,19 @@ run_cmd
             require("V03" not in passed[name], f"Given-factor theorem uses V03: {name}")
         if name in REALIZED or name == "AuditReadback.sharp_unrolled":
             require("V03" in passed[name], f"Existential theorem missing V03: {name}")
+        if name in FOUR_OR_MORE or name in (
+            "AuditReadback.m_ge_four_unbounded_sym",
+            "AuditReadback.m_ge_four_unbounded_half",
+            "AuditReadback.triple_exact_2_3_4",
+        ):
+            require(passed[name] <= FOUR_OR_MORE_MAX_REFS,
+                    f"Unexpected Section 3 axioms on {name}: {sorted(passed[name])}")
         if name == "AuditReadback.expanded_upper":
             require(not (passed[name] & {"V01", "V02", "V03"}), f"v1 upper bound uses v2 axiom: {sorted(passed[name])}")
 
     print(
         f"OK  {len(V2_TARGETS)}/{len(V2_TARGETS)} #v2_audit == #print axioms cross-checks passed "
-        f"(V03-free separation, Ch06 pinned, 0-axiom ICC & Haar, AuditReadback verified)",
+        f"(V03-free separation, Ch06 pinned, Section 3 <= P01..P03, 0-axiom ICC & Haar, AuditReadback verified)",
         flush=True,
     )
 
@@ -288,7 +310,7 @@ def main() -> None:
         run_lake(lake, env, ["build", "ProofBase", "ApprovedFacts", "Nodes", "ApprovedFactsV2", "LowerFive", "Audit"],
                  forbid_warnings=True)
     lean_cross_check(lake, env, reg, v2_files)
-    print("PASS  common-zero-compressions-lean v2.0.0 full verification", flush=True)
+    print("PASS  common-zero-compressions-lean v2.1.0 full verification", flush=True)
 
 
 if __name__ == "__main__":
