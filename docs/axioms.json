@@ -1,0 +1,108 @@
+{
+  "version": "2.0.0",
+  "logical_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "v1_axioms": {
+    "P01": {
+      "name": "Compression.Library.II1.dimensionRange",
+      "module": "Facts.Projections",
+      "title": "Continuous dimension range of projections",
+      "source": "Anantharaman–Popa, An introduction to II1 factors (AP), §4.1, Prop. 4.1.6"
+    },
+    "P02": {
+      "name": "Compression.Library.II1.compareProj",
+      "module": "Facts.Projections",
+      "title": "Comparison of projections by trace via partial isometries",
+      "source": "AP §2.4, Cor. 2.4.11"
+    },
+    "P03": {
+      "name": "Compression.Library.II1.polarExists",
+      "module": "Facts.Projections",
+      "title": "Polar decomposition and minimal left/right supports",
+      "source": "AP §2.2, Prop. 2.2.4"
+    },
+    "P04": {
+      "name": "Compression.Library.II1.supExists",
+      "module": "Facts.Projections",
+      "title": "Suprema of arbitrary families of projections",
+      "source": "AP Prop. 2.4.2 (unused in v1; used in v2 LowerFive)"
+    },
+    "T01": {
+      "name": "Compression.Library.II1.traceCS",
+      "module": "Facts.Trace",
+      "title": "Cauchy–Schwarz inequality for the faithful tracial state",
+      "source": "AP §§2.5, 2.6"
+    },
+    "T02": {
+      "name": "Compression.Library.II1.traceDual",
+      "module": "Facts.Trace",
+      "title": "L1-duality for bounded elements",
+      "source": "AP (V15) §2.2, Thm. 7.4.6(i), (7.10)"
+    },
+    "T03": {
+      "name": "Compression.Library.II1.orthogonalSum",
+      "module": "Facts.Limits",
+      "title": "Strong orthogonal sums of projections and trace additivity",
+      "source": "AP §§2.4, 2.5 & Ch. 7"
+    },
+    "T04": {
+      "name": "Compression.Library.II1.diagonalSum",
+      "module": "Facts.Limits",
+      "title": "Uniformly bounded orthogonal corner direct sums",
+      "source": "AP §§2.1, 2.4"
+    },
+    "T05": {
+      "name": "Compression.Library.II1.strongMul",
+      "module": "Facts.Limits",
+      "title": "Strong continuity of multiplication on bounded sets",
+      "source": "AP §2.1"
+    },
+    "T06": {
+      "name": "Compression.Library.II1.strongTrace",
+      "module": "Facts.Limits",
+      "title": "Strong continuity of the trace on bounded sets",
+      "source": "AP §2.5 & Ch. 7"
+    },
+    "S01": {
+      "name": "Compression.Library.II1.borelExists",
+      "module": "Facts.Spectral",
+      "title": "Bounded Borel functional calculus and tracial spectral measure",
+      "source": "AP §2.2, Prop. 2.2.1"
+    },
+    "S02": {
+      "name": "Compression.Library.II1.scaleExists",
+      "module": "Facts.Scale",
+      "title": "Continuous commuting projection scale for a normal element",
+      "source": "AP (V15) §§2.4, 2.5, 4.1 (Lemma 2.2 of the accompanying paper + zero-corner extension)"
+    },
+    "A01": {
+      "name": "Compression.Library.borsukUlam",
+      "module": "Facts.Tools",
+      "title": "Finite-dimensional Borsuk–Ulam theorem",
+      "source": "M. Taylor, Borsuk's Theorem, Cor. 1.3"
+    }
+  },
+  "v2_axioms": {
+    "V01": {
+      "name": "Compression.LowerFive.FactsV2.tensorOpExists",
+      "module": "FactsV2.TensorOp",
+      "title": "Spatial tensor product M ⊗̄ M^op of a type II1 factor",
+      "source": "AP §5.1, Props. 5.1.2–5.1.3, and §13.1"
+    },
+    "V02": {
+      "name": "Compression.LowerFive.FactsV2.matrixFactorExists",
+      "module": "FactsV2.MatrixFactor",
+      "title": "Finite matrix amplification M_N(M) for N ≥ 1",
+      "source": "AP §4.2 and §5.1, Example 5.1.1(b), Prop. 5.1.3"
+    },
+    "V03": {
+      "name": "Compression.LowerFive.FactsV2.groupVNAExists",
+      "module": "FactsV2.GroupVNA",
+      "title": "Group von Neumann algebra L(Γ) of a nontrivial countable i.c.c. group",
+      "source": "Murray–von Neumann, On Rings of Operators IV (1943); AP (V15) §1.3, Remark 1.3.7, (1.2), Prop. 1.3.9 & Def. 1.3.14"
+    }
+  }
+}

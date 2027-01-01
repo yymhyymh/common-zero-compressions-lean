@@ -1,9 +1,10 @@
 {
   "upload_type": "software",
-  "title": "Common Zero Compressions of Trace-Zero Symmetries in II1 Factors (Lean 4 Formalization)",
-  "description": "Lean 4.19.0 formalization accompanying the paper \"Common Zero Compressions of Trace-Zero Symmetries in II1 Factors\". The repository machine-checks the universal five-block theorem with prescribed traces (4 <= C_3(M) <= C_3^eq(M) <= 5), the closure of universally attainable five-block trace vectors, the order-five cyclic averaging and commutator/nilpotent corollaries, the independent six-block precursor, and the main Section 2 statements on corner inertia, quarter-trace existence and sharpness, one or two symmetries, and variable-trace existence with sharp obstruction witnesses. The proofs rely on an audited set of II1-factor and finite-dimensional topological inputs.",
+  "title": "Common Zero Compressions of Trace-Zero Symmetries in II1 Factors (Lean 4 Formalization — Sharp Five-Block Optimality)",
+  "description": "Lean 4.19.0 formalization (v2.0.0) of the universal five-block upper bound for complex type II1 factors and its sharpness in the three-reflection factor and all free group factors of rank at least two. Combining the universal v1.0.0 upper bounds (prescribed-trace five-block partitions 4 <= C_3(M) <= C_3^eq(M) <= 5, closure of universally attainable trace vectors, order-five cyclic averaging, commutator/nilpotent corollaries, independent six-block precursor, and Section 2 quarter-trace and variable-trace sharpness) with the new v2.0.0 lower-bound formalization, this release machine-checks C_3(P) = C_3^eq(P) = 5 for P = L(Z_2 * Z_2 * Z_2) and C_3(L(F_n)) = C_3^eq(L(F_n)) = 5 for every free group factor L(F_n) (2 <= n <= infinity). In each of these factors, there exists a triple of trace-zero symmetries for which every simultaneous zero-compression partition has at least five blocks, even when the traces are arbitrary and zero blocks are permitted; the same triple admits a partition into five blocks of trace 1/5 each. The proofs span 347 Lean files (106,038 lines, 14,384 kernel theorem records / 14,320 distinct names, including compiler-generated declarations) with zero sorry/admit/unsafe dependencies relative to 16 audited textbook external axioms (13 from v1 plus 3 existence axioms for spatial tensor products, finite matrix amplifications, and nontrivial countable i.c.c. group von Neumann algebras).",
   "access_right": "open",
   "license": "Apache-2.0",
+  "version": "2.0.0",
   "creators": [
     {
       "name": "Fan, Haobo",
@@ -23,8 +24,11 @@
     "operator algebras",
     "type II1 factor",
     "von Neumann algebras",
+    "free group factors",
     "simultaneous scalar compression",
     "trace-zero symmetry",
+    "Voiculescu microstates",
+    "asymptotic freeness",
     "Dixmier averaging"
   ]
 }

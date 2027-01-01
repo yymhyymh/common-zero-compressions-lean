@@ -1,6 +1,6 @@
 name = "halves"
-version = "1.0.0"
-defaultTargets = ["ProofBase", "ApprovedFacts", "Audit"]
+version = "2.0.0"
+defaultTargets = ["ProofBase", "ApprovedFacts", "ApprovedFactsV2", "Audit"]
 
 [[require]]
 name = "mathlib"
@@ -21,6 +21,16 @@ globs = ["Approved", "Facts.+"]
 name = "Nodes"
 roots = ["Nodes"]
 globs = ["Nodes.+"]
+
+[[lean_lib]]
+name = "ApprovedFactsV2"
+roots = ["ApprovedV2", "FactsV2"]
+globs = ["ApprovedV2", "FactsV2.+"]
+
+[[lean_lib]]
+name = "LowerFive"
+roots = ["LowerFive"]
+globs = ["LowerFive.+"]
 
 [[lean_lib]]
 name = "Audit"
